@@ -1,0 +1,40 @@
+{
+  "source_id": "qa-bug-agent-workflow",
+  "version": "1",
+  "workflow": {
+    "name": "QA Bug Reporter",
+    "blueprint": {
+      "version": "1",
+      "trigger": {
+        "type": "message_posted",
+        "id": "trigger",
+        "config": {
+          "channel_id": "C0A65KQUPRB",
+          "keywords": ["bug", "issue", "error", "broken", "not working", "crash", "problem"],
+          "filter_type": "contains_any"
+        },
+        "outputs": {
+          "message_ts": "{{trigger.message_ts}}",
+          "user_id": "{{trigger.user_id}}",
+          "channel_id": "{{trigger.channel_id}}",
+          "message_text": "{{trigger.message_text}}",
+          "files": "{{trigger.files}}"
+        }
+      },
+      "steps": [
+        {
+          "type": "message",
+          "id": "send_to_claude",
+          "config": {
+            "channel_id": "{{trigger.channel_id}}",
+            "thread_ts": "{{trigger.message_ts}}",
+            "message": "Processing bug report...",
+            "bot_mention": "@Claude",
+            "include_thread_context": true
+          }
+        }
+      ]
+    }
+  },
+  "description": "Monitors #qa channel for bug reports, creates Jira tickets, and notifies the team"
+}
